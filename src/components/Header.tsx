@@ -33,32 +33,6 @@ const DEFAULT_AVATAR_URL = "https://www.shopkietz.store/images/default-avatar.pn
 
 type Category = { id: string; name: string; slug: string; image_url: string | null };
 
-const SantaHat = ({ className = "" }: { className?: string }) => (
-  <svg
-    viewBox="0 0 64 52"
-    aria-hidden="true"
-    className={`pointer-events-none select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] ${className}`}
-  >
-    <path
-      d="M10 38 C12 16, 28 4, 48 12 C54 14, 57 20, 56 27 C52 22, 46 21, 41 25 C38 28, 39 34, 40 38 Z"
-      fill="#dc2626"
-    />
-    <path
-      d="M36 10 C45 10, 54 16, 56 27 C52 21, 46 20, 41 24 C43 17, 41 12, 36 10 Z"
-      fill="#991b1b"
-    />
-    <path
-      d="M18 30 C21 18, 29 11, 39 11 C31 14, 24 21, 22 30 Z"
-      fill="#f87171"
-      opacity="0.6"
-    />
-    <rect x="6" y="34" width="38" height="12" rx="6" fill="#f8fafc" />
-    <rect x="8" y="40" width="34" height="5" rx="2.5" fill="#e2e8f0" opacity="0.7" />
-    <circle cx="56" cy="29" r="6.5" fill="#f8fafc" />
-    <circle cx="57.5" cy="30.5" r="4" fill="#e2e8f0" opacity="0.45" />
-  </svg>
-);
-
 const Header = () => {
   const { user, signOut } = useAuth();
   const { formatPrice, t } = useStorePrefs();
@@ -90,6 +64,7 @@ const Header = () => {
   const [email, setEmail] = useState("voanhkietcskh@gmail.com");
   const [categories, setCategories] = useState<Category[]>([]);
   const [isTouch, setIsTouch] = useState(false);
+
   const userMenuRef = useRef<HTMLDivElement>(null);
   const topupRef = useRef<HTMLDivElement>(null);
   const productRef = useRef<HTMLDivElement>(null);
@@ -202,9 +177,9 @@ const Header = () => {
   const NavPill = ({ icon: Icon, label, path, badge, active, onClick }: any) => (
     <button
       onClick={onClick || (() => navigate(path))}
-      className={`xmas-nav-item flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
+      className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
         active
-          ? "xmas-nav-item-active bg-primary/10 text-primary"
+          ? "bg-primary/10 text-primary"
           : "text-foreground/80 hover:bg-primary/5 hover:text-primary"
       }`}
     >
@@ -235,7 +210,7 @@ const Header = () => {
       >
         <button
           onClick={() => setUserMenuOpen(!userMenuOpen)}
-          className="xmas-user-btn flex items-center gap-2.5 pl-1.5 pr-3 h-10 rounded-full border border-border bg-card hover:bg-muted transition-colors"
+          className="flex items-center gap-2.5 pl-1.5 pr-3 h-10 rounded-full border border-border bg-card hover:bg-muted transition-colors"
         >
           {!avatarFailed && avatarUrl ? (
             <img
@@ -245,16 +220,16 @@ const Header = () => {
               onError={() => setAvatarFailed(true)}
             />
           ) : (
-            <div className="xmas-accent-btn w-7 h-7 rounded-full brand-gradient flex items-center justify-center text-white text-xs font-bold shrink-0">
+            <div className="w-7 h-7 rounded-full brand-gradient flex items-center justify-center text-white text-xs font-bold shrink-0">
               {displayName.charAt(0).toUpperCase()}
             </div>
           )}
           <div className="flex flex-col items-start leading-tight">
-            <span className="xmas-user-name text-[11px] font-bold text-foreground max-w-[100px] truncate uppercase">
+            <span className="text-[11px] font-bold text-foreground max-w-[100px] truncate uppercase">
               {displayName}
             </span>
             <span
-              className="xmas-user-balance text-[11px] font-bold"
+              className="text-[11px] font-bold text-primary"
               style={isCleanHeader ? { color: "var(--tm-primary)" } : undefined}
             >
               {formatPrice(balance ?? 0)}
@@ -268,22 +243,34 @@ const Header = () => {
         </button>
         {userMenuOpen && (
           <div className="absolute top-full right-0 pt-2 z-50">
-            <div className="xmas-dropdown bg-card border border-border rounded-xl shadow-lg py-1 min-w-[220px] animate-fade-in">
+            <div className="bg-card border border-border rounded-xl shadow-lg py-1 min-w-[220px] animate-fade-in">
               <div className="px-4 py-2.5 border-b border-border">
                 <p className="text-sm font-semibold text-foreground">{displayName}</p>
                 <p className="text-xs text-muted-foreground truncate">{user.email}</p>
               </div>
-              <a href="/trang-ca-nhan" className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-muted">
+              <a
+                href="/trang-ca-nhan"
+                className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-muted"
+              >
                 <User className="w-4 h-4" /> {t("Trang cá nhân", "Profile")}
               </a>
-              <a href="/lich-su-mua" className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-muted">
+              <a
+                href="/lich-su-mua"
+                className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-muted"
+              >
                 <ShoppingCart className="w-4 h-4" /> {t("Đơn hàng của tôi", "My Orders")}
               </a>
-              <a href="/gioi-thieu" className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-muted">
+              <a
+                href="/gioi-thieu"
+                className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground hover:bg-muted"
+              >
                 <Gift className="w-4 h-4 text-primary" /> {t("Giới thiệu (8% nạp)", "Referrals (8% top-up)")}
               </a>
               {isAdmin && (
-                <a href="/admin" className="flex items-center gap-2 px-4 py-2.5 text-sm text-primary hover:bg-muted">
+                <a
+                  href="/admin"
+                  className="flex items-center gap-2 px-4 py-2.5 text-sm text-primary hover:bg-muted"
+                >
                   <Shield className="w-4 h-4" /> Admin Panel
                 </a>
               )}
@@ -308,7 +295,7 @@ const Header = () => {
         className={
           isCleanHeader
             ? "tm-btn-primary flex items-center gap-2 px-4 h-10 rounded-xl font-bold text-xs hover:opacity-90"
-            : "xmas-accent-btn flex items-center gap-2 px-4 h-11 brand-gradient rounded-xl font-semibold text-sm text-white hover:opacity-90 shadow-md"
+            : "flex items-center gap-2 px-4 h-11 brand-gradient rounded-xl font-semibold text-sm text-white hover:opacity-90 shadow-md"
         }
       >
         <User className="w-4 h-4" />
@@ -318,68 +305,9 @@ const Header = () => {
 
   return (
     <>
-      <style>{`
-        html.xmas-night .xmas-header {
-          background: #0b1834 !important;
-          box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48) !important;
-        }
-        html.xmas-night .xmas-topbar {
-          background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 35%, #991b1b 68%, #7f1d1d 100%) !important;
-          border-bottom: 1px solid rgba(253, 224, 71, 0.45) !important;
-          box-shadow: inset 0 -1px 12px rgba(253, 224, 71, 0.14);
-        }
-        html.xmas-night .xmas-topbar a:hover { color: #fef08a !important; }
-        html.xmas-night .xmas-header-row {
-          background: linear-gradient(180deg, rgba(13, 29, 61, 0.98) 0%, rgba(10, 22, 48, 0.98) 100%) !important;
-          border-color: rgba(148, 163, 184, 0.22) !important;
-        }
-        html.xmas-night .xmas-nav-row {
-          background: rgba(8, 18, 40, 0.98) !important;
-          border-color: rgba(253, 224, 71, 0.24) !important;
-        }
-        html.xmas-night .xmas-search-input {
-          background: rgba(15, 34, 71, 0.92) !important;
-          color: #f8fafc !important;
-          border: 1px solid rgba(148, 163, 184, 0.28) !important;
-        }
-        html.xmas-night .xmas-search-input::placeholder { color: rgba(203, 213, 225, 0.72) !important; }
-        html.xmas-night .xmas-accent-btn {
-          background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important;
-          color: #ffffff !important;
-        }
-        html.xmas-night .xmas-icon-btn {
-          background: rgba(20, 39, 77, 0.92) !important;
-          border-color: rgba(148, 163, 184, 0.3) !important;
-          color: #e2e8f0 !important;
-        }
-        html.xmas-night .xmas-icon-btn svg { color: #e2e8f0 !important; }
-        html.xmas-night .xmas-user-btn {
-          background: rgba(20, 39, 77, 0.92) !important;
-          border-color: rgba(253, 224, 71, 0.38) !important;
-        }
-        html.xmas-night .xmas-user-name { color: #f8fafc !important; }
-        html.xmas-night .xmas-user-balance { color: #fde047 !important; }
-        html.xmas-night .xmas-nav-item { color: #e2e8f0 !important; }
-        html.xmas-night .xmas-nav-item:hover { background: rgba(255, 255, 255, 0.1) !important; color: #fde047 !important; }
-        html.xmas-night .xmas-nav-item-active {
-          background: linear-gradient(135deg, rgba(220, 38, 38, 0.34), rgba(185, 28, 28, 0.42)) !important;
-          color: #fde047 !important;
-        }
-        html.xmas-night .xmas-dropdown {
-          background: #0f2042 !important;
-          border-color: rgba(148, 163, 184, 0.28) !important;
-          color: #f1f5f9 !important;
-        }
-        html.xmas-night .xmas-mobile-drawer,
-        html.xmas-night .xmas-mobile-drawer .bg-card {
-          background: #0d1b38 !important;
-          color: #f1f5f9 !important;
-        }
-      `}</style>
-
       <header
         data-header-style={headerStyle}
-        className={`xmas-header sticky top-0 z-50 transition-all duration-200 ${
+        className={`sticky top-0 z-50 transition-all duration-200 ${
           isCleanHeader
             ? "border-b backdrop-blur-md shadow-none"
             : isNeonHeader
@@ -397,10 +325,10 @@ const Header = () => {
       >
         {/* Topbar chỉ hiện ở ShopKietZ Classic */}
         {!isCleanHeader && !isNeonHeader && (
-          <div className="xmas-topbar brand-gradient text-white transition-colors duration-300">
+          <div className="brand-gradient text-white transition-colors duration-300">
             <div
               className={`container mx-auto px-3 sm:px-4 flex items-center justify-between transition-all duration-200 ${
-                isScrolled ? "min-h-[50px] md:min-h-[56px] pt-3.5 pb-1" : "min-h-[56px] md:min-h-[62px] pt-4 pb-1.5"
+                isScrolled ? "min-h-[46px] md:min-h-[50px] py-1" : "min-h-[50px] md:min-h-[54px] py-1.5"
               }`}
             >
               <nav className="hidden sm:flex items-center gap-1 sm:gap-2 text-sm font-medium">
@@ -422,19 +350,18 @@ const Header = () => {
         )}
 
         {/* Mobile header */}
-        <div className="xmas-header-row md:hidden border-b border-border/60 transition-colors duration-300">
+        <div className="md:hidden border-b border-border/60 transition-colors duration-300">
           <div className={`px-3 flex items-center justify-between transition-all duration-200 ${isScrolled ? "h-12" : "h-14"}`}>
             <button
               type="button"
               aria-label={t("Mở menu", "Open menu")}
               onClick={() => setMobileOpen(true)}
-              className="xmas-icon-btn h-9 w-9 rounded-full border border-border bg-card hover:bg-muted flex items-center justify-center text-foreground transition-colors"
+              className="h-9 w-9 rounded-full border border-border bg-card hover:bg-muted flex items-center justify-center text-foreground transition-colors"
             >
               <Menu className="w-4 h-4" />
             </button>
 
-            <a href="/" className="relative flex items-center justify-center shrink-0">
-              {!isCleanHeader && <SantaHat className="absolute -top-2.5 -left-2.5 z-10 h-6 w-8 -rotate-[16deg]" />}
+            <a href="/" className="flex items-center justify-center shrink-0">
               {logoUrl ? (
                 <img
                   src={logoUrl}
@@ -444,7 +371,7 @@ const Header = () => {
                 />
               ) : (
                 <span
-                  className="xmas-logo-text font-display text-lg font-extrabold tracking-wide"
+                  className="font-display text-lg font-extrabold tracking-wide text-primary"
                   style={{ color: isCleanHeader ? "var(--tm-primary)" : undefined }}
                 >
                   ShopKietZ
@@ -456,7 +383,7 @@ const Header = () => {
               type="button"
               aria-label={t("Tìm kiếm", "Search")}
               onClick={() => setMobileSearchOpen((prev) => !prev)}
-              className="xmas-icon-btn h-9 w-9 rounded-full border border-border bg-card hover:bg-muted flex items-center justify-center text-foreground transition-colors"
+              className="h-9 w-9 rounded-full border border-border bg-card hover:bg-muted flex items-center justify-center text-foreground transition-colors"
             >
               {mobileSearchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
             </button>
@@ -471,12 +398,12 @@ const Header = () => {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t("Tìm kiếm sản phẩm...", "Search products...")}
                   autoFocus
-                  className="xmas-search-input w-full h-9 bg-muted/70 rounded-full pl-4 pr-10 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  className="w-full h-9 bg-muted/70 rounded-full pl-4 pr-10 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                 />
                 <button
                   type="submit"
                   aria-label={t("Gửi tìm kiếm", "Submit search")}
-                  className="xmas-accent-btn absolute right-1 top-1 h-7 w-7 rounded-full brand-gradient flex items-center justify-center"
+                  className="absolute right-1 top-1 h-7 w-7 rounded-full brand-gradient flex items-center justify-center"
                 >
                   <Search className="w-3.5 h-3.5 text-white" />
                 </button>
@@ -559,17 +486,14 @@ const Header = () => {
               </div>
             </form>
 
-            <div className="flex items-center gap-2 shrink-0">
-              {renderUserMenu()}
-            </div>
+            <div className="flex items-center gap-2 shrink-0">{renderUserMenu()}</div>
           </div>
         ) : (
           <>
             {/* Desktop middle row (ShopKietZ Classic) */}
-            <div className="xmas-header-row hidden md:block bg-background border-b border-border/50 transition-colors duration-300">
+            <div className="hidden md:block bg-background border-b border-border/50 transition-colors duration-300">
               <div className="container mx-auto px-4 py-4 flex items-center gap-4">
-                <a href="/" className="relative shrink-0 inline-block">
-                  <SantaHat className="absolute -top-3.5 -left-2.5 z-10 h-9 w-11 -rotate-[16deg]" />
+                <a href="/" className="shrink-0 inline-block">
                   {logoUrl ? (
                     <img
                       src={logoUrl}
@@ -578,7 +502,7 @@ const Header = () => {
                       onError={() => setLogoUrl(null)}
                     />
                   ) : (
-                    <div className="xmas-accent-btn h-16 w-16 rounded-xl brand-gradient flex items-center justify-center text-white font-display text-xl shadow-md">
+                    <div className="h-16 w-16 rounded-xl brand-gradient flex items-center justify-center text-white font-display text-xl shadow-md">
                       SK
                     </div>
                   )}
@@ -591,12 +515,12 @@ const Header = () => {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t("Tìm kiếm sản phẩm...", "Search products...")}
-                      className="xmas-search-input w-full h-12 bg-muted/60 rounded-full pl-6 pr-14 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                      className="w-full h-12 bg-muted/60 rounded-full pl-6 pr-14 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
                     />
                     <button
                       type="submit"
                       aria-label={t("Tìm kiếm", "Search")}
-                      className="xmas-accent-btn absolute right-1.5 top-1.5 h-9 w-9 rounded-full brand-gradient flex items-center justify-center hover:opacity-90"
+                      className="absolute right-1.5 top-1.5 h-9 w-9 rounded-full brand-gradient flex items-center justify-center hover:opacity-90"
                     >
                       <Search className="w-4 h-4 text-white" />
                     </button>
@@ -607,14 +531,14 @@ const Header = () => {
                   <button
                     onClick={() => navigate("/lich-su-mua")}
                     title={t("Đơn hàng", "Orders")}
-                    className="xmas-icon-btn h-11 w-11 rounded-xl border border-border bg-card hover:bg-muted flex items-center justify-center transition-colors"
+                    className="h-11 w-11 rounded-xl border border-border bg-card hover:bg-muted flex items-center justify-center transition-colors"
                   >
                     <ShoppingCart className="w-5 h-5 text-foreground/70" />
                   </button>
                   <button
                     onClick={() => navigate("/trang-ca-nhan")}
                     title={t("Yêu thích", "Favorites")}
-                    className="xmas-icon-btn h-11 w-11 rounded-xl border border-border bg-card hover:bg-muted flex items-center justify-center transition-colors"
+                    className="h-11 w-11 rounded-xl border border-border bg-card hover:bg-muted flex items-center justify-center transition-colors"
                   >
                     <Heart className="w-5 h-5 text-foreground/70" />
                   </button>
@@ -623,7 +547,7 @@ const Header = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={t("Hỗ trợ", "Support")}
-                    className="xmas-icon-btn h-11 w-11 rounded-xl border border-border bg-card hover:bg-muted flex items-center justify-center transition-colors"
+                    className="h-11 w-11 rounded-xl border border-border bg-card hover:bg-muted flex items-center justify-center transition-colors"
                   >
                     <MessageCircle className="w-5 h-5 text-foreground/70" />
                   </a>
@@ -633,7 +557,7 @@ const Header = () => {
             </div>
 
             {/* Desktop bottom nav row (ShopKietZ Classic) */}
-            <div className="xmas-nav-row hidden md:block bg-background border-b border-border transition-colors duration-300">
+            <div className="hidden md:block bg-background border-b border-border transition-colors duration-300">
               <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4 flex-wrap">
                 <nav className="flex items-center gap-1">
                   <NavPill icon={Home} label={t("Trang chủ", "Home")} path="/" active={currentPath === "/"} />
@@ -652,9 +576,9 @@ const Header = () => {
                   >
                     <button
                       onClick={() => setProductOpen(!productOpen)}
-                      className={`xmas-nav-item flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
                         currentPath === "/" && new URLSearchParams(location.search).get("cat") === "all"
-                          ? "xmas-nav-item-active bg-primary/10 text-primary"
+                          ? "bg-primary/10 text-primary"
                           : "text-foreground/80 hover:bg-primary/5 hover:text-primary"
                       }`}
                     >
@@ -663,7 +587,7 @@ const Header = () => {
                     </button>
                     {productOpen && (
                       <div className="absolute top-full left-0 pt-2 z-50">
-                        <div className="xmas-dropdown bg-card border border-border rounded-xl shadow-lg py-2 min-w-[260px] max-w-[320px] animate-fade-in">
+                        <div className="bg-card border border-border rounded-xl shadow-lg py-2 min-w-[260px] max-w-[320px] animate-fade-in">
                           <div className="px-3 pb-2 border-b border-border mb-1">
                             <span className="text-xs font-bold uppercase tracking-wider text-primary">
                               {t("Danh mục sản phẩm", "Product Categories")}
@@ -694,7 +618,7 @@ const Header = () => {
                                       }}
                                     />
                                   ) : (
-                                    <div className="xmas-cat-fallback w-7 h-7 rounded bg-primary/10 flex items-center justify-center">
+                                    <div className="w-7 h-7 rounded bg-primary/10 flex items-center justify-center">
                                       <Gamepad2 className="w-4 h-4 text-primary" />
                                     </div>
                                   )}
@@ -733,9 +657,9 @@ const Header = () => {
                   >
                     <button
                       onClick={() => setTopupOpen(!topupOpen)}
-                      className={`xmas-nav-item flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
                         isTopupActive
-                          ? "xmas-nav-item-active bg-primary/10 text-primary"
+                          ? "bg-primary/10 text-primary"
                           : "text-foreground/80 hover:bg-primary/5 hover:text-primary"
                       }`}
                     >
@@ -747,7 +671,7 @@ const Header = () => {
                     </button>
                     {topupOpen && (
                       <div className="absolute top-full left-0 pt-2 z-50">
-                        <div className="xmas-dropdown bg-card border border-border rounded-xl shadow-lg py-1 min-w-[200px]">
+                        <div className="bg-card border border-border rounded-xl shadow-lg py-1 min-w-[200px]">
                           <button
                             onClick={() => {
                               navigate("/nap-ngan-hang");
@@ -777,25 +701,25 @@ const Header = () => {
 
                 <div className="hidden lg:flex items-center gap-6">
                   <div className="flex items-center gap-3">
-                    <div className="xmas-accent-btn h-11 w-11 rounded-full brand-gradient flex items-center justify-center text-white shadow-md">
+                    <div className="h-11 w-11 rounded-full brand-gradient flex items-center justify-center text-white shadow-md">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div className="leading-tight">
-                      <div className="xmas-contact-label text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                         Hotline 24/7
                       </div>
-                      <div className="xmas-contact-value text-sm font-bold text-foreground">{hotline}</div>
+                      <div className="text-sm font-bold text-foreground">{hotline}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="xmas-accent-btn h-11 w-11 rounded-full brand-gradient flex items-center justify-center text-white shadow-md">
+                    <div className="h-11 w-11 rounded-full brand-gradient flex items-center justify-center text-white shadow-md">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div className="leading-tight">
-                      <div className="xmas-contact-label text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                         Email
                       </div>
-                      <div className="xmas-contact-value text-sm font-bold text-foreground">{email}</div>
+                      <div className="text-sm font-bold text-foreground">{email}</div>
                     </div>
                   </div>
                 </div>
@@ -810,20 +734,17 @@ const Header = () => {
         <div className="fixed inset-0 z-[9999] md:hidden isolate">
           <div className="fixed inset-0 z-[9999] bg-black/55" onClick={() => setMobileOpen(false)} />
 
-          <aside className="xmas-mobile-drawer fixed top-0 left-0 bottom-0 z-[10000] w-[82vw] max-w-[330px] bg-card text-foreground shadow-2xl border-r border-border flex flex-col overflow-y-auto">
+          <aside className="fixed top-0 left-0 bottom-0 z-[10000] w-[82vw] max-w-[330px] bg-card text-foreground shadow-2xl border-r border-border flex flex-col overflow-y-auto">
             <div className="px-4 py-3.5 border-b border-border flex items-center justify-between bg-card sticky top-0 z-10">
               <button type="button" onClick={() => goMobile("/")} className="flex items-center gap-2 text-left">
-                <span className="relative inline-flex shrink-0">
-                  {!isCleanHeader && <SantaHat className="absolute -top-2 -left-2 z-10 h-5 w-6 -rotate-[16deg]" />}
-                  {logoUrl ? (
-                    <img src={logoUrl} alt="ShopKietZ" className="w-8 h-8 rounded-lg object-cover" />
-                  ) : (
-                    <div className="xmas-accent-btn w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-display text-sm font-bold">
-                      SK
-                    </div>
-                  )}
-                </span>
-                <span className="xmas-logo-text font-display text-base font-extrabold text-primary">ShopKietZ</span>
+                {logoUrl ? (
+                  <img src={logoUrl} alt="ShopKietZ" className="w-8 h-8 rounded-lg object-cover" />
+                ) : (
+                  <div className="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center text-white font-display text-sm font-bold">
+                    SK
+                  </div>
+                )}
+                <span className="font-display text-base font-extrabold text-primary">ShopKietZ</span>
               </button>
 
               <button
@@ -842,7 +763,7 @@ const Header = () => {
                   <button
                     type="button"
                     onClick={() => goMobile("/trang-ca-nhan")}
-                    className="xmas-accent-btn w-full py-2.5 px-4 rounded-xl brand-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
+                    className="w-full py-2.5 px-4 rounded-xl brand-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
                   >
                     <User className="w-4 h-4" />
                     <span className="truncate">{displayName}</span>
@@ -856,7 +777,7 @@ const Header = () => {
                 <button
                   type="button"
                   onClick={() => goMobile("/dang-nhap")}
-                  className="xmas-accent-btn w-full py-2.5 px-4 rounded-xl brand-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full py-2.5 px-4 rounded-xl brand-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
                 >
                   <User className="w-4 h-4" />
                   <span>{t("Đăng nhập / Đăng ký", "Sign In / Sign Up")}</span>
